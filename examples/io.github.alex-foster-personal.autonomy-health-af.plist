@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>io.github.alex-foster-personal.autonomy-health-af</string>
+  <!-- Replace every /ABSOLUTE/PATH; launchd does not expand ~ or variables.
+       /ABSOLUTE/PATH/TO/python3 must be Python 3.10 or newer. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/ABSOLUTE/PATH/TO/python3</string>
+    <string>/ABSOLUTE/PATH/autonomy-health-af/peer_health.py</string>
+    <string>--config</string>
+    <string>/ABSOLUTE/PATH/autonomy-health-af/config.json</string>
+    <string>watch</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/ABSOLUTE/PATH/autonomy-health-af/watch.log</string>
+  <key>StandardErrorPath</key>
+  <string>/ABSOLUTE/PATH/autonomy-health-af/watch.log</string>
+</dict>
+</plist>

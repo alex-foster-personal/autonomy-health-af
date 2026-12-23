@@ -1,0 +1,13 @@
+# systemd user unit. Expects the script and your config.json in
+# ~/.local/share/autonomy-health-af/. See README.md.
+[Unit]
+Description=autonomy-health-af observer
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/autonomy-health-af/peer_health.py --config %h/.local/share/autonomy-health-af/config.json watch
+Restart=always
+RestartSec=10
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

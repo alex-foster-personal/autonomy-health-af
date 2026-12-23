@@ -1,0 +1,17 @@
+{
+  "probes": [
+    {
+      "name": "worker-task",
+      "argv": [
+        "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "worker.example.com",
+        "python3", "/opt/autonomy-health-af/examples/probe_heartbeat.py", "/var/tmp/example-task/heartbeat"
+      ],
+      "timeout_seconds": 20,
+      "healthy_field": "ok",
+      "progress_stale_seconds": 900
+    }
+  ],
+  "receipt": "/ABSOLUTE/PATH/autonomy-health-af/receipt.json",
+  "interval_seconds": 60,
+  "stale_seconds": 180
+}
