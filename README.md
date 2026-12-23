@@ -4,6 +4,8 @@ Started Sun 6 Sep 2026 as a private tool. This public copy was cleaned up and pu
 
 autonomy-health-af is a small observer that runs read-only health commands you supply, records whether they all passed, and reports a failure if a command breaks, a task stops making progress, or the observer itself stops running. It is for people who leave long-running agents, workers or jobs unattended and want to check on them from a separate process, ideally on a separate machine.
 
+![A health check that turns false when a coding agent stops making progress, turns true when it moves again, and reports a dead watcher.](docs/demo.svg)
+
 It is one Python file, `peer_health.py`, using only the standard library.
 
 ## Requirements
